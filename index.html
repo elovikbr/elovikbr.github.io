@@ -111,29 +111,30 @@ main,footer{position:relative;z-index:1}
 body.ready .nav{opacity:1}
 .nav>*{pointer-events:auto}
 /* vidro: --brilho e --lente são calculados por JS; sem a lente, fica o desfoque comum */
-.vd{--tinta:rgba(8,10,36,.27);--luz:.66;position:relative;background:var(--tinta);
-  -webkit-backdrop-filter:blur(8px) saturate(1.5) brightness(var(--luz));backdrop-filter:var(--lente,blur(8px) saturate(1.5)) brightness(var(--luz));
-  box-shadow:0 1px 2px rgba(0,0,0,.35),0 18px 36px -16px rgba(0,0,0,.65);transition:background .4s,color .3s,box-shadow .4s}
+.vd{--tinta:transparent;--luz:1;position:relative;background:var(--tinta);
+  -webkit-backdrop-filter:blur(6px) saturate(1.35) brightness(var(--luz));backdrop-filter:var(--lente,blur(6px) saturate(1.35)) brightness(var(--luz));
+  box-shadow:0 1px 2px rgba(0,0,0,.28),0 14px 30px -16px rgba(0,0,0,.5);transition:background .4s,color .3s,box-shadow .4s}
 .vd::before,.vd::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
-.vd::before{background:var(--brilho) 0 0/100% 100% no-repeat}
+.vd::before{z-index:-1;background:var(--brilho) 0 0/100% 100% no-repeat}
 .vd::after{padding:1.6px;opacity:var(--go,0);transition:opacity .4s;background:radial-gradient(110px circle at var(--gx,-200px) var(--gy,0),#fff,rgba(190,200,255,.5) 40%,transparent 75%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.nav.claro .vd{--tinta:rgba(255,255,255,.44);--luz:1.03;box-shadow:0 1px 2px rgba(13,16,51,.22),0 16px 30px -14px rgba(13,16,51,.42)}
+.nav.claro .vd{box-shadow:0 1px 2px rgba(13,16,51,.22),0 16px 30px -14px rgba(13,16,51,.42)}
 .nav.claro .vd::before{background-image:var(--brilho-claro)}
 .nav .pill{display:flex;align-items:center;gap:3px;height:64px;padding:0 10px 0 26px;border-radius:99px;color:var(--ar)}
-.nav.claro .pill{--logo:#0D1033}.nav.coral .pill{--ventosa:#FFF}
+.nav .pill a.esc{--logo:#0D1033}.nav.coral .pill a.esc{--ventosa:#FFF}
 .nav .pill svg{height:27px;width:auto;margin-right:12px;display:block}
-.nav a.l{display:flex;align-items:center;height:44px;padding:0 16px;border-radius:99px;font-size:14.5px;font-weight:600;color:#fff;text-shadow:0 1px 7px rgba(4,6,26,.55);transition:color .25s,background .3s,box-shadow .3s}
+.nav a.l{display:flex;align-items:center;height:44px;padding:0 16px;border-radius:99px;font-size:14.5px;font-weight:600;color:#fff;text-shadow:0 0 9px rgba(4,6,26,.6),0 1px 2px rgba(4,6,26,.45);transition:color .25s,background .3s,box-shadow .3s}
 .nav a.l:hover{background:rgba(255,255,255,.14)}
-.nav a.l.on{background:rgba(3,5,24,.5);box-shadow:inset 0 1px 5px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.16)}
-.nav.claro a.l{color:var(--ab);text-shadow:0 0 8px rgba(255,255,255,.85)}.nav.claro a.l:hover{background:rgba(13,16,51,.08)}
-.nav.claro a.l.on{background:rgba(13,16,51,.14);box-shadow:inset 0 1px 4px rgba(13,16,51,.2),0 1px 0 rgba(255,255,255,.7)}
+.nav a.l.on{background:rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.2),inset 0 0 12px rgba(255,255,255,.12)}
+.nav a.l.esc{color:var(--ab);text-shadow:0 0 7px rgba(255,255,255,.75),0 0 2px rgba(255,255,255,.5)}
+.nav a.l.esc:hover{background:rgba(255,255,255,.34)}
+.nav a.l.on.esc{background:rgba(255,255,255,.36);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.6),0 1px 4px rgba(13,16,51,.16)}
 .nav .r{display:flex;align-items:center;gap:10px}
 .som{width:58px;height:58px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;color:#fff}
-.nav.claro .som{color:var(--ab)}
+.nav .som.esc{color:var(--ab)}
 .som .eq{height:17px}.som:hover{--tinta:rgba(255,255,255,.2)}
-.nav a.go{--tinta:rgba(255,90,71,.93);--luz:1.1;color:var(--ab);font-weight:700;font-size:15px;height:58px;display:flex;align-items:center;padding:0 27px;border-radius:99px}
-.nav.claro a.go{--tinta:rgba(255,90,71,.9);--luz:1}
+.nav a.go{--tinta:rgba(255,80,60,.95);color:var(--ab);font-weight:700;font-size:15px;height:58px;display:flex;align-items:center;padding:0 27px;border-radius:99px}
+.nav.claro a.go{--tinta:rgba(255,80,60,.95)}
 .nav a.go:hover,.nav.claro a.go:hover{--tinta:rgba(244,239,231,.92)}
 .nav.coral a.go{--tinta:rgba(13,16,51,.9);color:var(--ar)}.nav.coral a.go:hover{--tinta:#0D1033}
 .nav a:focus-visible{outline:3px solid var(--li);outline-offset:2px}
@@ -1016,28 +1017,25 @@ if (fine && !reduce) {
     }
   };
   const brilho = (W, H, claro) => {
-    const q = Math.min(3, Math.max(2, devicePixelRatio || 1)), w = Math.round(W * q), h = Math.round(H * q), e = H * .215 * q;
+    const q = Math.min(3, Math.max(2, devicePixelRatio || 1)), w = Math.round(W * q), h = Math.round(H * q), e = H * .5 * q;
     return pinta(w, h, d => peca(w, h, e, (i, u, nx, ny, fx, cob) => {
-      const nz = Math.sqrt(1 - Math.min(.999, u * u)), rx = 2 * nz * u * nx, ry = 2 * nz * u * ny;              // para onde a curva reflete
-      const fres = .1 + .9 * Math.pow(1 - nz, 2.2);
-      const teto = suave(.2, .62, -ry - rx * .28) * (.62 + .38 * Math.cos((fx - .22) * 5));                    // painel de luz em cima, à esquerda
-      const chao = suave(.45, .85, ry + rx * .3) * (.42 + .36 * Math.cos((fx - .85) * 5));                     // rebatida embaixo, à direita
-      const fio = Math.pow(u, 14) * (.34 + .66 * Math.max(0, -ny * .8 - nx * .45) + .6 * Math.max(0, ny * .8 + nx * .45));   // aresta viva
-      const inter = Math.pow(lim(1 - Math.abs(u - .22) / .22), 2) * (.02 + .13 * Math.max(0, ny));               // luz que atravessa e junta no começo da curva
-      const luz = lim((teto * .72 + chao * .58) * (.34 + fres) * suave(.04, .3, u) + fio + inter);
-      const som = lim(suave(.18, .62, u) * (1 - suave(.72, 1, u)) * (claro ? .2 : .3) * (.55 + .45 * Math.abs(nx) + .3 * ny) + (claro ? Math.pow(u, 9) * .2 : 0));   // miolo escuro da curva
-      const a = 1 - (1 - luz) * (1 - som), k = a ? luz / a : 0;
-      const frio = lim(teto * 1.2);
-      d[i] = (255 - 22 * frio) * k + 8 * (1 - k); d[i + 1] = (255 - 12 * frio) * k + 10 * (1 - k); d[i + 2] = 255 * k + 40 * (1 - k); d[i + 3] = 255 * a * cob;
+      const c = Math.pow(u, 1.7), nz = Math.sqrt(1 - Math.min(.999, c * c)), rx = 2 * nz * c * nx, ry = 2 * nz * c * ny;    // a curva vai do centro à borda, sem degrau
+      const teto = suave(0, .95, -ry - rx * .25) * (.64 + .36 * Math.cos((fx - .2) * 5));                     // painel de luz em cima, à esquerda
+      const chao = suave(.1, 1, ry + rx * .28) * (.5 + .4 * Math.cos((fx - .86) * 5));                        // rebatida embaixo, à direita
+      const fio = Math.pow(u, 22) * (.42 + .58 * Math.max(0, -ny * .8 - nx * .45) + .5 * Math.max(0, ny * .8 + nx * .45));   // aresta viva
+      const luz = lim((claro ? .1 : .15) + teto * .25 + chao * .2 + fio);
+      const som = lim(Math.pow(u, 5) * (1 - suave(.86, 1, u)) * (claro ? .16 : .12) + (claro ? Math.pow(u, 12) * .2 : 0));
+      const a = 1 - (1 - luz) * (1 - som), k = a ? luz / a : 0, frio = lim(teto);
+      d[i] = (255 - 26 * frio) * k + 8 * (1 - k); d[i + 1] = (255 - 16 * frio) * k + 10 * (1 - k); d[i + 2] = 255 * k + 40 * (1 - k); d[i + 3] = 255 * a * cob;
     }));
   };
   const lente = (el, n, w, h) => {
-    const e = h * .23, T = h * .5, S = T * 1.12;
+    const e = h * .5, T = h * .5, S = T * 1.12;
     const mapa = pinta(w, h, d => peca(w, h, e, (i, u, nx, ny) => {
-      const s = Math.min(.998, u), ti = Math.asin(s), tr = Math.asin(s / 1.5), o = Math.min(1, T * Math.tan(ti - tr) / S);          // lei de Snell, vidro 1,5
+      const s = Math.min(.998, Math.pow(u, 2.6)), ti = Math.asin(s), tr = Math.asin(s / 1.5), o = Math.min(1, T * Math.tan(ti - tr) / S);          // lei de Snell, vidro 1,5
       d[i] = 128 - 127 * o * nx; d[i + 1] = 128 - 127 * o * ny; d[i + 2] = 128; d[i + 3] = 255;
     }));
-    const beira = pinta(w, h, d => peca(w, h, e, (i, u) => { d[i + 3] = 255 * suave(.02, .3, u); }));
+    const beira = pinta(w, h, d => peca(w, h, e, (i, u) => { d[i + 3] = 255 * suave(.55, .92, u); }));
     const id = 'vidro' + n; let f = document.getElementById(id); if (f) f.remove();
     f = document.createElementNS(NSV, 'filter'); f.id = id;
     Object.entries({filterUnits: 'userSpaceOnUse', x: 0, y: 0, width: w, height: h, 'color-interpolation-filters': 'sRGB'}).forEach(([a, v]) => f.setAttribute(a, v));
@@ -1047,7 +1045,7 @@ if (fine && !reduce) {
     f.innerHTML = img(mapa, 'm') + img(beira, 'k') +
       canal(1, 1.1, '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0') + canal(2, 1, '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0') + canal(3, .9, '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0') +
       '<feBlend in="c1" in2="c2" mode="screen" result="x"/><feBlend in="x" in2="c3" mode="screen"/><feGaussianBlur stdDeviation=".45"/><feComponentTransfer result="y"><feFuncR type="linear" slope="1.12" intercept=".035"/><feFuncG type="linear" slope="1.12" intercept=".04"/><feFuncB type="linear" slope="1.14" intercept=".06"/></feComponentTransfer>' +
-      '<feComposite in="y" in2="k" operator="in" result="aro"/><feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="meio"/><feMerge><feMergeNode in="meio"/><feMergeNode in="aro"/></feMerge>';
+      '<feComposite in="y" in2="k" operator="in" result="aro"/><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="meio"/><feMerge><feMergeNode in="meio"/><feMergeNode in="aro"/></feMerge>';
     defs.appendChild(f); el.style.setProperty('--lente', `url(#${id})`);
   };
   const vidros = [...document.querySelectorAll('.nav .vd')];
@@ -1056,6 +1054,31 @@ if (fine && !reduce) {
     el.style.setProperty('--brilho', `url(${brilho(w, h, false)})`); el.style.setProperty('--brilho-claro', `url(${brilho(w, h, true)})`);
     if (podeLente) lente(el, n, w, h);
   });
+  /* cada palavra fica clara ou escura conforme o que está passando atrás dela */
+  const mini = new Map(), lin = v => (v /= 255) <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4), lum = (r, g, b) => .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b);
+  const daFoto = (im, x, y) => {
+    const m = mini.get(im);
+    if (!m) return null;
+    const r = im.getBoundingClientRect(), px = Math.min(m.w - 1, Math.max(0, Math.floor((x - r.left) / r.width * m.w))), py = Math.min(m.h - 1, Math.max(0, Math.floor((y - r.top) / r.height * m.h))), i = (py * m.w + px) * 4;
+    return m.d[i + 3] > 128 ? lum(m.d[i], m.d[i + 1], m.d[i + 2]) : null;
+  };
+  /* miniatura de cada foto, feita fora da rolagem assim que ela carrega */
+  const reduz = async im => { try { const w = 48, h = Math.max(1, Math.round(48 * im.naturalHeight / im.naturalWidth)), b = await createImageBitmap(im, {resizeWidth: w, resizeHeight: h, resizeQuality: 'low'}), c = document.createElement('canvas'); c.width = w; c.height = h;
+    const k = c.getContext('2d', {willReadFrequently: true}); k.drawImage(b, 0, 0); mini.set(im, {w, h, d: k.getImageData(0, 0, w, h).data}); pedeCores(); } catch (e) {} };
+  document.querySelectorAll('.proj img,.posts img,.perc img').forEach(im => im.complete && im.naturalWidth ? reduz(im) : im.addEventListener('load', () => reduz(im), {once: true}));
+  const atras = (x, y) => {
+    for (const el of document.elementsFromPoint(x, y)) {
+      if (el.closest('.nav,.dock,.depth,#loader')) continue;
+      if (el.tagName === 'VIDEO') return .02;
+      if (el.tagName === 'IMG' && !el.closest('.hero,.tes,.obj')) { const l = daFoto(el, x, y); if (l !== null) return l; }
+      const c = getComputedStyle(el).backgroundColor.match(/[\d.]+/g); if (c && (c.length < 4 || +c[3] > .6)) return lum(+c[0], +c[1], +c[2]);
+    }
+    return .02;
+  };
+  let marcado = 0; const alvosCor = [...document.querySelectorAll('.nav .pill>a,.nav .som')];
+  const cores = () => { marcado = 0; alvosCor.forEach(a => { const r = a.getBoundingClientRect(); if (!r.width) return; const y = r.top + r.height / 2; const s = Math.min(atras(r.left + r.width * .2, y), atras(r.left + r.width * .8, y)); const esc = a.classList.contains('esc'); a.classList.toggle('esc', esc ? s > .15 : s > .21); }); };
+  const pedeCores = () => { if (!marcado) marcado = setTimeout(cores, 110); };
+  addEventListener('scroll', pedeCores, {passive: true}); addEventListener('resize', pedeCores); addEventListener('load', pedeCores); pedeCores();
   const obs = new ResizeObserver(refaz); vidros.forEach(v => obs.observe(v)); refaz();
   /* a luz da aresta acompanha o cursor */
   if (fine && !reduce) addEventListener('pointermove', e => { if (e.clientY < 420) vidros.forEach(v => { const r = v.getBoundingClientRect(); v.style.setProperty('--gx', (e.clientX - r.left) + 'px'); v.style.setProperty('--gy', (e.clientY - r.top) + 'px'); v.style.setProperty('--go', Math.max(0, 1 - Math.max(0, e.clientY - r.bottom) / 300).toFixed(2)); }); else vidros.forEach(v => v.style.setProperty('--go', 0)); }, {passive: true});
